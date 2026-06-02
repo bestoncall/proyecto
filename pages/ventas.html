@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Venta - Sistema de Gestion Comercial</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <a href="../index.html">Sistema de Gestion Comercial</a>
+        </div>
+        <nav class="header-user">
+            <span>Usuario: Administrador</span>
+            <a href="../index.html" class="btn-link">Salir</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="proveedores.html">Proveedores</a></li>
+                <li><a href="ventas.html" class="active">Ventas</a></li>
+                <li><a href="inventario.html">Inventario</a></li>
+                <li><a href="../nosotros.html">Nosotros</a></li>
+                <li><a href="../contacto.html">Contacto</a></li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <h1>Nueva Venta</h1>
+            <p class="subtitle">Registre una nueva venta seleccionando cliente y productos.</p>
+
+            <form class="form" id="form-venta" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cliente">Cliente *</label>
+                        <select id="cliente" name="cliente" required>
+                            <option value="">Seleccione un cliente...</option>
+                            <option value="1">12345678 - Ana Lopez</option>
+                            <option value="2">87654321 - Luis Diaz</option>
+                            <option value="3">11223344 - Maria Gomez</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </div>
+                </div>
+
+                <fieldset class="fieldset">
+                    <legend>Agregar producto</legend>
+                    <div class="form-row">
+                        <div class="form-group form-group-grow">
+                            <label for="producto">Producto</label>
+                            <select id="producto" name="producto">
+                                <option value="">Seleccione...</option>
+                                <option value="1" data-precio="3500">Coca Cola 600ml - $3.500</option>
+                                <option value="2" data-precio="5500">Pan Bimbo - $5.500</option>
+                                <option value="3" data-precio="12000">Leche entera 1L - $12.000</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cantidad">Cantidad</label>
+                            <input type="number" id="cantidad" name="cantidad" min="1" value="1">
+                        </div>
+                        <div class="form-group form-group-action">
+                            <button type="button" class="btn btn-primary" id="btn-agregar">+ Agregar</button>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <h2 class="h2">Detalle de la venta</h2>
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio</th>
+                            <th>Subtotal</th>
+                            <th>Accion</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detalle-body">
+                        <tr class="vacio">
+                            <td colspan="5">No se han agregado productos.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="totales">
+                    <div class="totales-fila"><span>Subtotal:</span> <span id="subtotal">$ 0</span></div>
+                    <div class="totales-fila"><span>IVA (19%):</span> <span id="iva">$ 0</span></div>
+                    <div class="totales-fila totales-total"><span>TOTAL:</span> <span id="total">$ 0</span></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Confirmar venta</button>
+                    <a href="../index.html" class="btn btn-link">Cancelar</a>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Sistema de Gestion Comercial</p>
+    </footer>
+
+    <script src="../js/ventas.js"></script>
+</body>
+</html>

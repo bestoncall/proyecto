@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimiento de Inventario - Sistema de Gestion Comercial</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <a href="../index.html">Sistema de Gestion Comercial</a>
+        </div>
+        <nav class="header-user">
+            <span>Usuario: Administrador</span>
+            <a href="../index.html" class="btn-link">Salir</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="proveedores.html">Proveedores</a></li>
+                <li><a href="ventas.html">Ventas</a></li>
+                <li><a href="inventario.html" class="active">Inventario</a></li>
+                <li><a href="../nosotros.html">Nosotros</a></li>
+                <li><a href="../contacto.html">Contacto</a></li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <h1>Movimiento de Inventario</h1>
+            <p class="subtitle">Registre entradas (compras) o ajustes de inventario.</p>
+
+            <form class="form" id="form-inventario" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tipo">Tipo de movimiento *</label>
+                        <select id="tipo" name="tipo" required>
+                            <option value="">Seleccione...</option>
+                            <option value="entrada">Entrada (compra a proveedor)</option>
+                            <option value="salida">Salida (ajuste, perdida)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="producto">Producto *</label>
+                    <select id="producto" name="producto" required>
+                        <option value="">Seleccione...</option>
+                        <option value="1">BEB-COCA-600 - Coca Cola 600ml</option>
+                        <option value="2">ALI-PAN-BIM - Pan Bimbo</option>
+                        <option value="3">LAC-LEC-1L - Leche entera 1L</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cantidad">Cantidad *</label>
+                        <input type="number" id="cantidad" name="cantidad" required min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="proveedor">Proveedor (si es entrada)</label>
+                        <select id="proveedor" name="proveedor">
+                            <option value="">Seleccione...</option>
+                            <option value="1">Distribuciones El Sol S.A.S.</option>
+                            <option value="2">Comercializadora Andina Ltda.</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="motivo">Motivo / observacion</label>
+                    <textarea id="motivo" name="motivo" rows="3" maxlength="200" placeholder="Ej: Compra factura #1234 / Ajuste por inventario fisico"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Registrar movimiento</button>
+                    <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    <a href="../index.html" class="btn btn-link">Cancelar</a>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Sistema de Gestion Comercial</p>
+    </footer>
+</body>
+</html>

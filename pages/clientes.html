@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Cliente - Sistema de Gestion Comercial</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <a href="../index.html">Sistema de Gestion Comercial</a>
+        </div>
+        <nav class="header-user">
+            <span>Usuario: Administrador</span>
+            <a href="../index.html" class="btn-link">Salir</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="clientes.html" class="active">Clientes</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="proveedores.html">Proveedores</a></li>
+                <li><a href="ventas.html">Ventas</a></li>
+                <li><a href="inventario.html">Inventario</a></li>
+                <li><a href="../nosotros.html">Nosotros</a></li>
+                <li><a href="../contacto.html">Contacto</a></li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <h1>Registrar Cliente</h1>
+            <p class="subtitle">Complete los datos del nuevo cliente.</p>
+
+            <form class="form" id="form-cliente" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tipo_doc">Tipo de documento *</label>
+                        <select id="tipo_doc" name="tipo_doc" required>
+                            <option value="">Seleccione...</option>
+                            <option value="CC">Cedula de Ciudadania</option>
+                            <option value="NIT">NIT</option>
+                            <option value="CE">Cedula de Extranjeria</option>
+                            <option value="TI">Tarjeta de Identidad</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="documento">Numero de documento *</label>
+                        <input type="text" id="documento" name="documento" required maxlength="20" placeholder="Ej: 1023456789">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre(s) *</label>
+                        <input type="text" id="nombre" name="nombre" required maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="apellido">Apellido(s)</label>
+                        <input type="text" id="apellido" name="apellido" maxlength="100">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefono">Telefono</label>
+                        <input type="tel" id="telefono" name="telefono" maxlength="20" placeholder="3001234567">
+                    </div>
+                    <div class="form-group">
+                        <label for="correo">Correo electronico</label>
+                        <input type="email" id="correo" name="correo" maxlength="150" placeholder="cliente@ejemplo.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="direccion">Direccion</label>
+                    <input type="text" id="direccion" name="direccion" maxlength="200" placeholder="Calle 123 # 45-67">
+                </div>
+
+                <div class="form-group">
+                    <label for="ciudad">Ciudad</label>
+                    <select id="ciudad" name="ciudad">
+                        <option value="">Seleccione...</option>
+                        <option value="Bogota">Bogota</option>
+                        <option value="Medellin">Medellin</option>
+                        <option value="Cali">Cali</option>
+                        <option value="Barranquilla">Barranquilla</option>
+                        <option value="Cartagena">Cartagena</option>
+                        <option value="Bucaramanga">Bucaramanga</option>
+                        <option value="otra">Otra</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    <a href="../index.html" class="btn btn-link">Cancelar</a>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Sistema de Gestion Comercial</p>
+    </footer>
+</body>
+</html>

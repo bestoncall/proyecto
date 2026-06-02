@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Sistema de Gestion Comercial</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <a href="index.html">Sistema de Gestion Comercial</a>
+        </div>
+        <nav class="header-user">
+            <a href="login.html" class="btn-link">Iniciar sesion</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="pages/clientes.html">Clientes</a></li>
+                <li><a href="pages/productos.html">Productos</a></li>
+                <li><a href="pages/proveedores.html">Proveedores</a></li>
+                <li><a href="pages/ventas.html">Ventas</a></li>
+                <li><a href="pages/inventario.html">Inventario</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <h1>Contacto</h1>
+            <p class="subtitle">Estamos para ayudarle. Escribanos y le responderemos a la brevedad.</p>
+
+            <div class="contacto-grid">
+                <section class="bloque">
+                    <h2>Informacion de contacto</h2>
+                    <ul class="lista">
+                        <li><strong>Correo:</strong> contacto@gestioncomercial.com</li>
+                        <li><strong>Telefono:</strong> +57 (601) 123 4567</li>
+                        <li><strong>WhatsApp:</strong> +57 300 123 4567</li>
+                        <li><strong>Direccion:</strong> Calle 123 # 45-67, Bogota, Colombia</li>
+                        <li><strong>Horario:</strong> Lunes a viernes, 8:00 a 17:00</li>
+                    </ul>
+                </section>
+
+                <section class="bloque">
+                    <h2>Envienos un mensaje</h2>
+                    <form class="form" id="form-contacto" novalidate>
+                        <div class="form-group">
+                            <label for="nombre">Nombre *</label>
+                            <input type="text" id="nombre" name="nombre" required maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="correo">Correo electronico *</label>
+                            <input type="email" id="correo" name="correo" required maxlength="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="asunto">Asunto *</label>
+                            <input type="text" id="asunto" name="asunto" required maxlength="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje *</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" required maxlength="1000"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+                            <button type="reset" class="btn btn-secondary">Limpiar</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Sistema de Gestion Comercial</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Proveedor - Sistema de Gestion Comercial</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <a href="../index.html">Sistema de Gestion Comercial</a>
+        </div>
+        <nav class="header-user">
+            <span>Usuario: Administrador</span>
+            <a href="../index.html" class="btn-link">Salir</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="proveedores.html" class="active">Proveedores</a></li>
+                <li><a href="ventas.html">Ventas</a></li>
+                <li><a href="inventario.html">Inventario</a></li>
+                <li><a href="../nosotros.html">Nosotros</a></li>
+                <li><a href="../contacto.html">Contacto</a></li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <h1>Registrar Proveedor</h1>
+            <p class="subtitle">Agregue un nuevo proveedor al sistema.</p>
+
+            <form class="form" id="form-proveedor" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nit">NIT *</label>
+                        <input type="text" id="nit" name="nit" required maxlength="20" placeholder="900123456-7">
+                    </div>
+                    <div class="form-group">
+                        <label for="razon_social">Razon social *</label>
+                        <input type="text" id="razon_social" name="razon_social" required maxlength="150" placeholder="Distribuciones XYZ S.A.S.">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contacto">Persona de contacto</label>
+                    <input type="text" id="contacto" name="contacto" maxlength="100" placeholder="Nombre del contacto comercial">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefono">Telefono</label>
+                        <input type="tel" id="telefono" name="telefono" maxlength="20" placeholder="6011234567">
+                    </div>
+                    <div class="form-group">
+                        <label for="correo">Correo electronico</label>
+                        <input type="email" id="correo" name="correo" maxlength="150" placeholder="contacto@proveedor.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="direccion">Direccion</label>
+                    <input type="text" id="direccion" name="direccion" maxlength="200" placeholder="Calle 123 # 45-67, oficina 800">
+                </div>
+
+                <div class="form-group">
+                    <label for="ciudad">Ciudad</label>
+                    <select id="ciudad" name="ciudad">
+                        <option value="">Seleccione...</option>
+                        <option value="Bogota">Bogota</option>
+                        <option value="Medellin">Medellin</option>
+                        <option value="Cali">Cali</option>
+                        <option value="Barranquilla">Barranquilla</option>
+                        <option value="Cartagena">Cartagena</option>
+                        <option value="Bucaramanga">Bucaramanga</option>
+                        <option value="otra">Otra</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    <a href="../index.html" class="btn btn-link">Cancelar</a>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Sistema de Gestion Comercial</p>
+    </footer>
+</body>
+</html>

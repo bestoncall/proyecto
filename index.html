@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestion Comercial</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <a href="index.html">Sistema de Gestion Comercial</a>
+        </div>
+        <nav class="header-user">
+            <span>Bienvenido</span>
+            <a href="login.html" class="btn-link">Iniciar sesion</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="pages/clientes.html">Clientes</a></li>
+                <li><a href="pages/productos.html">Productos</a></li>
+                <li><a href="pages/proveedores.html">Proveedores</a></li>
+                <li><a href="pages/ventas.html">Ventas</a></li>
+                <li><a href="pages/inventario.html">Inventario</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </aside>
+
+        <main class="main">
+            <section class="hero">
+                <h1>Sistema de Gestion Comercial</h1>
+                <p>Administre clientes, productos, proveedores, ventas e inventario desde un solo lugar.</p>
+            </section>
+
+            <section class="dashboard">
+                <div class="card card-info">
+                    <h3>Ventas hoy</h3>
+                    <p class="card-numero">$ 450.000</p>
+                    <small>5 transacciones</small>
+                </div>
+                <div class="card card-info">
+                    <h3>Clientes activos</h3>
+                    <p class="card-numero">35</p>
+                    <small>+3 este mes</small>
+                </div>
+                <div class="card card-info">
+                    <h3>Productos en catalogo</h3>
+                    <p class="card-numero">128</p>
+                    <small>4 categorias</small>
+                </div>
+                <div class="card card-alerta">
+                    <h3>Stock bajo</h3>
+                    <p class="card-numero">7</p>
+                    <small>Requieren reposicion</small>
+                </div>
+            </section>
+
+            <section class="acciones-rapidas">
+                <h2>Acciones rapidas</h2>
+                <div class="acciones-grid">
+                    <a class="accion" href="pages/clientes.html">+ Nuevo cliente</a>
+                    <a class="accion" href="pages/productos.html">+ Nuevo producto</a>
+                    <a class="accion" href="pages/ventas.html">+ Nueva venta</a>
+                    <a class="accion" href="pages/inventario.html">+ Movimiento inventario</a>
+                </div>
+            </section>
+
+            <section class="ultimas-ventas">
+                <h2>Ultimas ventas</h2>
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>02/06/2026</td>
+                            <td>Ana Lopez</td>
+                            <td>3</td>
+                            <td>$ 120.000</td>
+                        </tr>
+                        <tr>
+                            <td>02/06/2026</td>
+                            <td>Luis Diaz</td>
+                            <td>1</td>
+                            <td>$ 85.000</td>
+                        </tr>
+                        <tr>
+                            <td>01/06/2026</td>
+                            <td>Maria Gomez</td>
+                            <td>5</td>
+                            <td>$ 245.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Sistema de Gestion Comercial. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

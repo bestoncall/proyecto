@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesion - Sistema de Gestion Comercial</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="body-centrado">
+    <main class="login-container">
+        <div class="login-card">
+            <h1>Iniciar sesion</h1>
+            <p class="subtitle">Acceda al Sistema de Gestion Comercial</p>
+
+            <form class="form" id="form-login" novalidate>
+                <div class="form-group">
+                    <label for="correo">Correo electronico</label>
+                    <input type="email" id="correo" name="correo" required placeholder="usuario@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="contrasena">Contrasena</label>
+                    <input type="password" id="contrasena" name="contrasena" required placeholder="********">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-bloque">Ingresar</button>
+                </div>
+                <p class="text-center"><a href="#">Olvido su contrasena?</a></p>
+                <p class="text-center"><a href="index.html">Volver al inicio</a></p>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Sistema de Gestion Comercial</p>
+    </footer>
+</body>
+</html>
