@@ -1,113 +1,460 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Gestion Comercial</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroSoft Avícola — Gestión de Granjas de Pollo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde-bosque: #1f3d2b;
+      --verde-medio: #3a6b47;
+      --verde-claro: #6b9a6f;
+      --crema: #f4eee0;
+      --crema-suave: #faf6ec;
+      --ambar: #e8a33d;
+      --terracota: #c75b39;
+      --tinta: #20241c;
+      --borde: #d8cfb8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hanken Grotesk', sans-serif;
+      background: var(--crema-suave);
+      color: var(--tinta);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Textura de fondo ---------- */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(var(--borde) 0.5px, transparent 0.5px);
+      background-size: 22px 22px;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap { position: relative; z-index: 1; }
+
+    /* ---------- Header ---------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem clamp(1.5rem, 5vw, 4rem);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--verde-bosque);
+    }
+
+    .logo .mark {
+      width: 36px; height: 36px;
+      background: var(--verde-bosque);
+      border-radius: 50% 50% 50% 12px;
+      display: grid; place-items: center;
+      font-size: 1.1rem;
+    }
+
+    nav { display: flex; gap: 1.8rem; }
+    nav a {
+      text-decoration: none;
+      color: var(--verde-medio);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--terracota); }
+
+    @media (max-width: 700px) { nav { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem) 4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--verde-bosque);
+      color: var(--crema);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: rise 0.7s 0.1s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.02;
+      color: var(--verde-bosque);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: rise 0.7s 0.2s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracota);
+    }
+
+    .hero p.lead {
+      font-size: 1.15rem;
+      max-width: 46ch;
+      color: #46503c;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: rise 0.7s 0.35s forwards;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: rise 0.7s 0.5s forwards;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 0.85rem 1.6rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--terracota);
+      color: var(--crema-suave);
+      box-shadow: 0 6px 0 #9c4429;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #9c4429; }
+    .btn-primary:active { transform: translateY(4px); box-shadow: 0 2px 0 #9c4429; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--verde-bosque);
+      border: 2px solid var(--verde-bosque);
+    }
+    .btn-ghost:hover { background: var(--verde-bosque); color: var(--crema); }
+
+    /* ---------- Tarjeta visual del hero ---------- */
+    .hero-card {
+      background: var(--verde-bosque);
+      border-radius: 28px;
+      padding: 2.2rem;
+      color: var(--crema);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: rise 0.7s 0.45s forwards;
+      box-shadow: 0 20px 50px -20px rgba(31,61,43,0.6);
+    }
+
+    .hero-card::after {
+      content: "🐔";
+      position: absolute;
+      bottom: -20px; right: -10px;
+      font-size: 7rem;
+      opacity: 0.12;
+      transform: rotate(-12deg);
+    }
+
+    .hero-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .stat .num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--ambar);
+      line-height: 1;
+    }
+    .stat .label {
+      font-size: 0.82rem;
+      opacity: 0.85;
+      margin-top: 0.3rem;
+    }
+
+    /* ---------- Sección módulos ---------- */
+    .modulos {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem clamp(1.5rem, 5vw, 4rem) 5rem;
+    }
+
+    .section-head {
+      margin-bottom: 2.5rem;
+      max-width: 50ch;
+    }
+    .section-head h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--verde-bosque);
+      line-height: 1.05;
+    }
+    .section-head p { color: #56604c; margin-top: 0.8rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--crema);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 1.6rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 30px -16px rgba(31,61,43,0.4);
+    }
+
+    .card .icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: var(--verde-claro);
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .card h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.18rem;
+      color: var(--verde-bosque);
+      margin-bottom: 0.4rem;
+    }
+    .card p { font-size: 0.94rem; color: #56604c; }
+
+    /* ---------- Documentación ---------- */
+    .docs {
+      background: var(--verde-bosque);
+      color: var(--crema);
+      padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+    }
+    .docs-inner { max-width: 1200px; margin: 0 auto; }
+    .docs h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 0.6rem;
+    }
+    .docs > .docs-inner > p { opacity: 0.85; margin-bottom: 2.2rem; max-width: 50ch; }
+
+    .doc-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .doc-link {
+      text-decoration: none;
+      color: var(--crema);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 1.3rem;
+      display: block;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .doc-link:hover { background: rgba(232,163,61,0.18); transform: translateY(-3px); }
+    .doc-link .tag { font-size: 0.78rem; color: var(--ambar); font-weight: 600; }
+    .doc-link h5 { font-family: 'Fraunces', serif; font-size: 1.15rem; margin: 0.3rem 0; }
+    .doc-link span.arrow { color: var(--ambar); font-weight: 700; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: #56604c;
+    }
+    footer .logo { font-size: 1.1rem; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
-    <header class="header">
-        <div class="header-logo">
-            <a href="index.html">Sistema de Gestion Comercial</a>
-        </div>
-        <nav class="header-user">
-            <span>Bienvenido</span>
-            <a href="login.html" class="btn-link">Iniciar sesion</a>
-        </nav>
-    </header>
+<div class="wrap">
 
-    <div class="layout">
-        <aside class="sidebar">
-            <ul>
-                <li><a href="index.html" class="active">Inicio</a></li>
-                <li><a href="pages/clientes.html">Clientes</a></li>
-                <li><a href="pages/productos.html">Productos</a></li>
-                <li><a href="pages/proveedores.html">Proveedores</a></li>
-                <li><a href="pages/ventas.html">Ventas</a></li>
-                <li><a href="pages/inventario.html">Inventario</a></li>
-                <li><a href="nosotros.html">Nosotros</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </aside>
-
-        <main class="main">
-            <section class="hero">
-                <h1>Sistema de Gestion Comercial</h1>
-                <p>Administre clientes, productos, proveedores, ventas e inventario desde un solo lugar.</p>
-            </section>
-
-            <section class="dashboard">
-                <div class="card card-info">
-                    <h3>Ventas hoy</h3>
-                    <p class="card-numero">$ 450.000</p>
-                    <small>5 transacciones</small>
-                </div>
-                <div class="card card-info">
-                    <h3>Clientes activos</h3>
-                    <p class="card-numero">35</p>
-                    <small>+3 este mes</small>
-                </div>
-                <div class="card card-info">
-                    <h3>Productos en catalogo</h3>
-                    <p class="card-numero">128</p>
-                    <small>4 categorias</small>
-                </div>
-                <div class="card card-alerta">
-                    <h3>Stock bajo</h3>
-                    <p class="card-numero">7</p>
-                    <small>Requieren reposicion</small>
-                </div>
-            </section>
-
-            <section class="acciones-rapidas">
-                <h2>Acciones rapidas</h2>
-                <div class="acciones-grid">
-                    <a class="accion" href="pages/clientes.html">+ Nuevo cliente</a>
-                    <a class="accion" href="pages/productos.html">+ Nuevo producto</a>
-                    <a class="accion" href="pages/ventas.html">+ Nueva venta</a>
-                    <a class="accion" href="pages/inventario.html">+ Movimiento inventario</a>
-                </div>
-            </section>
-
-            <section class="ultimas-ventas">
-                <h2>Ultimas ventas</h2>
-                <table class="tabla">
-                    <thead>
-                        <tr>
-                            <th>Fecha</th>
-                            <th>Cliente</th>
-                            <th>Items</th>
-                            <th>Total</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>02/06/2026</td>
-                            <td>Ana Lopez</td>
-                            <td>3</td>
-                            <td>$ 120.000</td>
-                        </tr>
-                        <tr>
-                            <td>02/06/2026</td>
-                            <td>Luis Diaz</td>
-                            <td>1</td>
-                            <td>$ 85.000</td>
-                        </tr>
-                        <tr>
-                            <td>01/06/2026</td>
-                            <td>Maria Gomez</td>
-                            <td>5</td>
-                            <td>$ 245.000</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-        </main>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <span class="mark">🐓</span>
+      AgroSoft <span style="color:var(--terracota)">Avícola</span>
     </div>
+    <nav>
+      <a href="#modulos">Módulos</a>
+      <a href="#documentacion">Documentación</a>
+      <a href="index.html">Inicio</a>
+    </nav>
+  </header>
 
-    <footer class="footer">
-        <p>&copy; 2026 Sistema de Gestion Comercial. Todos los derechos reservados.</p>
-    </footer>
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Sistema de gestión avícola</span>
+      <h1>Controla tu granja de <em>pollos de engorde</em> en un solo lugar.</h1>
+      <p class="lead">AgroSoft Avícola digitaliza el seguimiento de tus lotes: registros diarios, curvas de crecimiento, alertas tempranas y reportes claros para tomar mejores decisiones.</p>
+      <div class="cta-row">
+        <a href="#modulos" class="btn btn-primary">Ver módulos →</a>
+        <a href="#documentacion" class="btn btn-ghost">Documentación</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Tu granja en números</h3>
+      <div class="stat-grid">
+        <div class="stat"><div class="num">36</div><div class="label">Requerimientos funcionales</div></div>
+        <div class="stat"><div class="num">7</div><div class="label">Módulos del sistema</div></div>
+        <div class="stat"><div class="num">24/7</div><div class="label">Alertas en tiempo real</div></div>
+        <div class="stat"><div class="num">100%</div><div class="label">Registro digital</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULOS -->
+  <section class="modulos" id="modulos">
+    <div class="section-head">
+      <h2>Los módulos que mueven la granja</h2>
+      <p>Cada parte del sistema cubre una necesidad real del manejo avícola, desde el acceso seguro hasta el análisis de resultados.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🔐</div>
+        <h4>Autenticación</h4>
+        <p>Acceso seguro con usuarios y roles para administradores y operarios de la granja.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🏠</div>
+        <h4>Granjas y lotes</h4>
+        <p>Crea y administra tus granjas y los lotes de pollos asignados a cada una.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📋</div>
+        <h4>Registros diarios</h4>
+        <p>Anota consumo de alimento, mortalidad, peso y demás datos día a día.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📈</div>
+        <h4>Curvas de crecimiento</h4>
+        <p>Compara el desarrollo real de cada lote frente a las curvas ideales esperadas.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔔</div>
+        <h4>Alertas</h4>
+        <p>Recibe avisos cuando algún indicador se sale de los parámetros normales.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h4>Reportes</h4>
+        <p>Genera informes claros de rendimiento, costos y productividad de tus lotes.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💳</div>
+        <h4>Suscripciones</h4>
+        <p>Gestiona los planes de acceso al sistema según las necesidades del usuario.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTACIÓN -->
+  <section class="docs" id="documentacion">
+    <div class="docs-inner">
+      <h2>Documentación del proyecto</h2>
+      <p>Toda la base de análisis y diseño del sistema, lista para consultar.</p>
+      <div class="doc-links">
+        <a class="doc-link" href="documentos/requerimientos.md">
+          <div class="tag">ANÁLISIS</div>
+          <h5>Requerimientos</h5>
+          <span class="arrow">Abrir →</span>
+        </a>
+        <a class="doc-link" href="documentos/mockups_wireframes.md">
+          <div class="tag">DISEÑO</div>
+          <h5>Mockups y Wireframes</h5>
+          <span class="arrow">Abrir →</span>
+        </a>
+        <a class="doc-link" href="documentos/modelado_de_datos.md">
+          <div class="tag">BASE DE DATOS</div>
+          <h5>Modelado de Datos</h5>
+          <span class="arrow">Abrir →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">
+      <span class="mark">🐓</span> AgroSoft Avícola
+    </div>
+    <div>© 2026 · Proyecto de gestión de granjas de pollo de engorde</div>
+  </footer>
+
+</div>
 </body>
 </html>
